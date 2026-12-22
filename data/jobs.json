@@ -1,0 +1,42 @@
+[
+  {
+    "id": "KW-NURSE",
+    "title": "Staff Nurse",
+    "country": "Kuwait",
+    "search_words": ["nurse", "nursing", "staff nurse", "kuwait", "hospital"],
+    "requirements": {
+      "qualification": "BSc Nursing or GNM (General Nursing and Midwifery)",
+      "experience": "At least 2 years of hospital experience after qualifying",
+      "registration": "Valid registration with an Indian nursing council",
+      "licence": "Kuwait licensing steps apply. A recruiter explains the current exam and document checks",
+      "documents": ["passport", "degree or diploma certificates", "registration certificate", "experience certificates"]
+    },
+    "verified": false
+  },
+  {
+    "id": "SA-NURSE",
+    "title": "Staff Nurse",
+    "country": "Saudi Arabia",
+    "search_words": ["nurse", "nursing", "staff nurse", "saudi", "hospital"],
+    "requirements": {
+      "qualification": "BSc Nursing",
+      "experience": "At least 2 years of hospital experience after qualifying",
+      "registration": "Valid registration with an Indian nursing council",
+      "licence": "Saudi licensing steps apply. A recruiter explains the current exam and document checks",
+      "documents": ["passport", "degree certificate", "registration certificate", "experience certificates"]
+    },
+    "verified": false
+  },
+  {
+    "id": "AE-CARE",
+    "title": "Home Care Assistant",
+    "country": "UAE",
+    "search_words": ["caregiver", "care assistant", "home care", "home nurse", "uae", "dubai"],
+    "requirements": {
+      "qualification": "A nursing assistant or caregiver certificate",
+      "experience": "At least 1 year of care work",
+      "documents": ["passport", "certificate", "experience letter"]
+    },
+    "verified": false
+  }
+]

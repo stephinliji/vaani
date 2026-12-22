@@ -1,0 +1,25 @@
+:root { --ink:#1c2b2a; --soft:#5b6b69; --line:#d9e0dd; --paper:#f7f8f5; --card:#fff; --green:#0b6b5c; --red:#b3372b; --amber:#8a5a00; }
+@media (prefers-color-scheme: dark) { :root { --ink:#e9efec; --soft:#a3b1ae; --line:#33413f; --paper:#121a19; --card:#1a2423; --green:#43b8a2; --red:#f08a7e; --amber:#e8b559; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 "Noto Sans Malayalam","Nirmala UI",system-ui,sans-serif; }
+main { max-width:640px; margin:0 auto; padding:48px 20px; }
+main.wide { max-width:960px; }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+p { margin:0 0 16px; }
+.soft { color:var(--soft); }
+button { font:inherit; font-weight:600; min-height:48px; padding:10px 24px; border-radius:10px; border:1px solid var(--green); background:var(--green); color:var(--card); cursor:pointer; }
+button.end { background:var(--red); border-color:var(--red); }
+button.plain { background:none; color:var(--red); border-color:var(--line); min-height:44px; font-weight:400; }
+button:disabled { opacity:.5; cursor:default; }
+button:focus-visible, input:focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+input { font:inherit; min-height:48px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:inherit; }
+#status { min-height:1.6em; margin:16px 0; }
+#captions { border-top:1px solid var(--line); padding-top:16px; }
+#captions p { margin-bottom:12px; }
+#captions b { display:block; font-size:.85rem; color:var(--soft); }
+article { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:14px; }
+article.waiting { border:2px solid var(--amber); }
+article h2 { font-size:1.1rem; margin:0 0 4px; }
+article p { margin-bottom:8px; white-space:pre-line; overflow-wrap:anywhere; }
+.row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+[hidden] { display:none !important; }

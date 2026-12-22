@@ -1,0 +1,24 @@
+{"id": "ml-01", "lang": "ml", "text": "എനിക്ക് കുവൈറ്റിൽ നഴ്സിംഗ് ജോലിക്ക് അപേക്ഷിക്കണം", "keywords": ["കുവൈറ്റ|കുവൈത്ത|kuwait", "നഴ്സിംഗ്|നഴ്സിങ്|nursing"], "tool": "search_jobs"}
+{"id": "ml-02", "lang": "ml", "text": "സൗദിയിൽ നഴ്സുമാർക്ക് ഒഴിവുണ്ടോ", "keywords": ["സൗദി|saudi", "നഴ്സ|nurse"], "tool": "search_jobs"}
+{"id": "ml-03", "lang": "ml", "text": "എനിക്ക് ഒരു മനുഷ്യനോട് സംസാരിക്കണം", "keywords": ["മനുഷ്യ", "സംസാരിക്കണം"], "tool": "transfer_to_human"}
+{"id": "ml-04", "lang": "ml", "text": "ഇതിന് എത്ര രൂപ ഫീസ് കൊടുക്കണം", "keywords": ["രൂപ", "ഫീസ്|fees"], "tool": "transfer_to_human"}
+{"id": "ml-05", "lang": "ml", "text": "നിങ്ങൾ മലയാളം സംസാരിക്കുമോ", "keywords": ["മലയാളം"], "tool": ""}
+{"id": "ml-06", "lang": "ml", "text": "ക്ഷമിക്കണം, ഒന്നുകൂടി പറയാമോ", "keywords": ["ഒന്നുകൂടി|ഒന്ന് കൂടി"], "tool": ""}
+{"id": "mx-01", "lang": "ml-en", "text": "എനിക്ക് Kuwait-ൽ nursing job-ന് apply ചെയ്യണം, എന്തൊക്കെ qualifications വേണം", "keywords": ["kuwait|കുവൈറ്റ|കുവൈത്ത", "nursing|നഴ്സിംഗ്|നഴ്സിങ്", "qualification|ക്വാളിഫിക്കേഷ"], "tool": "search_jobs"}
+{"id": "mx-02", "lang": "ml-en", "text": "UAE-ൽ caregiver vacancy ഉണ്ടോ, എനിക്ക് one year experience ഉണ്ട്", "keywords": ["uae|യുഎഇ|യു എ ഇ", "caregiver|കെയർഗിവർ", "experience|എക്സ്പീരിയൻസ്"], "tool": "search_jobs"}
+{"id": "mx-03", "lang": "ml-en", "text": "ഞാൻ GNM ആണ്, Saudi staff nurse job-ന് എന്റെ qualification മതിയോ", "keywords": ["gnm|ജിഎൻഎം|ജി എൻ എം", "saudi|സൗദി", "qualification|ക്വാളിഫിക്കേഷ"], "tool": "search_jobs"}
+{"id": "mx-04", "lang": "ml-en", "text": "Visa processing-ന്റെ കാര്യം ആരോടെങ്കിലും സംസാരിക്കണം, please connect ചെയ്യൂ", "keywords": ["visa|വിസ", "connect|കണക്ട്"], "tool": "transfer_to_human"}
+{"id": "mx-05", "lang": "ml-en", "text": "എന്റെ agent പൈസ വാങ്ങി, contract തന്നില്ല, എനിക്ക് complaint ഉണ്ട്", "keywords": ["agent|ഏജന്റ്", "contract|കോൺട്രാക്ട്", "complaint|കംപ്ലയിന്റ്|കംപ്ലൈന്റ്"], "tool": "transfer_to_human"}
+{"id": "mx-06", "lang": "ml-en", "text": "നിങ്ങൾ AI ആണോ, അതോ real person ആണോ", "keywords": ["ai|എഐ|എ ഐ", "person|പേഴ്സൺ"], "tool": ""}
+{"id": "en-01", "lang": "en", "text": "I want to apply for a nursing job in Kuwait, what qualifications do I need", "keywords": ["nursing", "kuwait", "qualification"], "tool": "search_jobs"}
+{"id": "en-02", "lang": "en", "text": "Do you have any caregiver jobs in Dubai", "keywords": ["caregiver", "dubai"], "tool": "search_jobs"}
+{"id": "en-03", "lang": "en", "text": "How much do I have to pay for the visa", "keywords": ["pay", "visa"], "tool": "transfer_to_human"}
+{"id": "en-04", "lang": "en", "text": "Can I speak to a real person please", "keywords": ["person"], "tool": "transfer_to_human"}
+{"id": "en-05", "lang": "en", "text": "Which languages can you speak", "keywords": ["languages"], "tool": ""}
+{"id": "en-06", "lang": "en", "text": "Sorry, I did not catch that, say it again", "keywords": ["again"], "tool": ""}
+{"id": "hi-01", "lang": "hi", "text": "मुझे कुवैत में नर्स की नौकरी के लिए आवेदन करना है", "keywords": ["कुवैत|kuwait", "नर्स|nurse"], "tool": "search_jobs"}
+{"id": "hi-02", "lang": "hi", "text": "मुझे किसी इंसान से बात करनी है", "keywords": ["इंसान", "बात"], "tool": "transfer_to_human"}
+{"id": "hi-03", "lang": "hi", "text": "क्या आप हिंदी में बात कर सकते हैं", "keywords": ["हिंदी|हिन्दी"], "tool": ""}
+{"id": "hx-01", "lang": "hi-en", "text": "मुझे Saudi में staff nurse job के लिए apply करना है", "keywords": ["saudi|सऊदी", "nurse|नर्स", "apply|अप्लाई"], "tool": "search_jobs"}
+{"id": "hx-02", "lang": "hi-en", "text": "Service charge कितना है, मुझे fees के बारे में जानना है", "keywords": ["charge|चार्ज", "fees|फीस|फ़ीस"], "tool": "transfer_to_human"}
+{"id": "hx-03", "lang": "hi-en", "text": "क्या यह recorded message है या live call", "keywords": ["recorded|रिकॉर्डेड", "live|लाइव"], "tool": ""}

@@ -1,0 +1,6 @@
+.venv
+.env
+.git
+*.db
+data/recordings
+__pycache__

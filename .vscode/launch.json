@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Sample call (no keys)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "vaani.chat",
+      "args": [
+        "--demo"
+      ],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    },
+    {
+      "name": "Type to Vaani",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "vaani.chat",
+      "args": [],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    },
+    {
+      "name": "Website",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "vaani.api",
+      "args": [],
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    }
+  ]
+}

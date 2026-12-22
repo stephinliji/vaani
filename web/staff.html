@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaani staff</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<main class="wide">
+  <h1>Calls</h1>
+  <form id="login" class="row">
+    <label for="key">Staff password</label>
+    <input id="key" type="password" autocomplete="current-password" required>
+    <button>Open</button>
+  </form>
+  <div class="row"><button id="leave" class="end" hidden>Leave call</button></div>
+  <p id="status" role="status"></p>
+  <section id="calls"></section>
+</main>
+<script src="/web/livekit-client.umd.js"></script>
+<script src="/web/call.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const STATUS = {
+    in_progress: "Talking to Vaani", waiting_for_human: "Waiting for a person", with_human: "With a person",
+    callback_needed: "Needs a callback", finished: "Finished",
+  };
+  let headers, room;
+
+  $("login").onsubmit = async (event) => {
+    event.preventDefault();
+    headers = { "X-Staff-Key": $("key").value };
+    if (await refresh()) {
+      $("login").hidden = true;
+      setInterval(refresh, 3000);
+    }
+  };
+  $("leave").onclick = () => room.disconnect();
+
+  async function refresh() {
+    try {
+      const calls = await askServer("/api/staff/calls", { headers });
+      $("calls").replaceChildren(...calls.map(card));
+      if (!room) $("status").textContent = calls.length ? "" : "No calls yet. New calls appear here.";
+      return true;
+    } catch (error) {
+      $("status").textContent = error.message;
+      return false;
+    }
+  }
+
+  function text(tag, words, className = "") {
+    const el = document.createElement(tag);
+    el.textContent = words;
+    el.className = className;
+    return el;
+  }
+
+  function card(call) {
+    const box = document.createElement("article");
+    const waiting = call.status === "waiting_for_human";
+    if (waiting) box.className = "waiting";
+    const person = call.candidate;
+    box.append(text("h2", person?.name || "Caller"), text("p", `${STATUS[call.status]} · ${call.started}`, "soft"));
+    if (call.handoff_reason) box.append(text("p", `Why they need a person: ${call.handoff_reason}`));
+    if (person) {
+      const facts = [person.phone, person.qualification,
+        person.experience_years != null && `${person.experience_years} years of experience`, person.job_id];
+      box.append(text("p", facts.filter(Boolean).join(" · ")));
+    }
+    if (call.interview) box.append(text("p", `Interview: ${call.interview}`));
+    if (call.summary) box.append(text("p", call.summary));
+
+    const buttons = text("div", "", "row");
+    if (waiting && !room) {
+      const join = text("button", "Join call");
+      join.onclick = () => joinAsStaff(call.id);
+      buttons.append(join);
+    }
+    if (person) {
+      const erase = text("button", "Erase personal details", "plain");
+      erase.onclick = async () => {
+        if (!confirm("Erase this person's details, transcript and interview? This cannot be undone.")) return;
+        await askServer(`/api/staff/candidates/${person.id}`, { method: "DELETE", headers });
+        refresh();
+      };
+      buttons.append(erase);
+    }
+    box.append(buttons);
+    return box;
+  }
+
+  async function joinAsStaff(id) {
+    $("status").textContent = "Joining the call.";
+    try {
+      room = await joinCall(`/api/staff/calls/${id}/join`, headers, () => {
+        room = null;
+        $("leave").hidden = true;
+        $("status").textContent = "You left the call.";
+        refresh();
+      });
+      $("leave").hidden = false;
+      $("status").textContent = "You are talking to the caller. Vaani has stepped back.";
+      refresh();
+    } catch (error) {
+      $("status").textContent = error.message;
+    }
+  }
+</script>
+</body>
+</html>

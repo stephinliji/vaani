@@ -1,0 +1,8 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+*.db
+data/recordings/
+data/results/
+console-recordings/

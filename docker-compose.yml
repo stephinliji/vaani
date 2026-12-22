@@ -1,0 +1,53 @@
+# Runs the whole system the way a server would: docker compose up --build
+# Your keys come from .env. LiveKit itself runs in LiveKit Cloud.
+x-vaani: &vaani
+  build: .
+  image: vaani
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://vaani:${POSTGRES_PASSWORD:-local-only}@postgres/vaani
+    REDIS_URL: redis://redis:6379/0
+    WEB_HOST: 0.0.0.0
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_healthy }
+
+services:
+  web:
+    <<: *vaani
+    command: python -m vaani.api
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/')"]
+      interval: 5s
+      retries: 12
+
+  voice:
+    <<: *vaani
+    command: python -m vaani.voice_agent start
+    # Wait for the website, so only one program creates the tables.
+    depends_on:
+      web: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: vaani
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only}
+      POSTGRES_DB: vaani
+    volumes: ["records:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "vaani"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:8
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  records:

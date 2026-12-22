@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Vaani</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<main>
+  <h1>Call Vaani</h1>
+  <p>Ask about jobs abroad in <span lang="ml">മലയാളം</span>, English or <span lang="hi">हिन्दी</span>.</p>
+  <p class="soft">Vaani is an AI assistant. You can ask for a person at any time.</p>
+  <div class="row">
+    <button id="start">Start call</button>
+    <button id="end" class="end" hidden>End call</button>
+  </div>
+  <p id="status" role="status"></p>
+  <section id="captions" aria-label="Live captions" hidden></section>
+</main>
+<script src="/web/livekit-client.umd.js"></script>
+<script src="/web/call.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let room;
+
+  function show(inCall, message) {
+    $("start").hidden = inCall;
+    $("start").disabled = false;
+    $("end").hidden = !inCall;
+    $("status").textContent = message;
+  }
+
+  $("start").onclick = async () => {
+    $("start").disabled = true;
+    $("status").textContent = "Connecting. Allow the microphone if your browser asks.";
+    $("captions").replaceChildren();
+    try {
+      room = await joinCall("/api/calls", {}, () => show(false, "Call ended."));
+      showCaptions(room, $("captions"));
+      show(true, "Connecting to Vaani.");
+      if (await someoneAnswers(room)) {
+        $("status").textContent = "Connected. You can speak over Vaani at any time.";
+      } else {
+        await room.disconnect();
+        $("status").textContent = "Vaani did not answer. Check that the voice worker is running, then call again.";
+      }
+    } catch (error) {
+      show(false, error.message);
+    }
+  };
+  $("end").onclick = () => room.disconnect();
+</script>
+</body>
+</html>
